@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP Banner Final</title>
+
+<style>
+@font-face{
+  font-family:"ShopeeNotoSans";
+  src:url("./字體/ShopeeNotoSans-Bold.ttf") format("truetype");
+  font-weight:700;
+}
+
+@font-face{
+  font-family:"ShopeeNotoSans";
+  src:url("./字體/ShopeeNotoSans-Medium.ttf") format("truetype");
+  font-weight:500;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:#f3f4f7;
+  font-family:"ShopeeNotoSans","Microsoft JhengHei",sans-serif;
+}
+
+.wrapper{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  min-height:100vh;
+}
+
+.sidebar{
+  background:#fff;
+  border-right:1px solid #e5e7eb;
+  padding:24px;
+}
+
+.field{
+  margin-bottom:16px;
+}
+
+.field label{
+  display:block;
+  margin-bottom:6px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.field input{
+  width:100%;
+  height:44px;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  padding:0 12px;
+  font-size:15px;
+}
+
+.canvas{
+  padding:40px;
+}
+
+.stage{
+  width:1200px;
+  margin:auto;
+  background:#fff;
+  box-shadow:0 20px 50px rgba(0,0,0,.14);
+}
+
+.banner{
+  position:relative;
+  width:1200px;
+  height:558px;
+  overflow:hidden;
+  background:url("./img/bg_org.jpg") center center / cover no-repeat;
+}
+
+/* Logo */
+.logo{
+  position:absolute;
+  left:50%;
+  top:112px;
+  transform:translateX(-50%);
+
+  filter:
+    drop-shadow(0 0 8px rgba(255,170,0,.95))
+    drop-shadow(0 0 18px rgba(255,130,0,.72))
+    drop-shadow(0 0 34px rgba(255,100,0,.48));
+}
+
+/* 主標 */
+.main-title{
+  position:absolute;
+  left:50%;
+  top:228.6px;
+  transform:translateX(-50%);
+  margin:0;
+
+  color:#fff;
+  font-size:75px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-2px;
+  white-space:nowrap;
+  text-align:center;
+  outline:none;
+
+  text-shadow:
+    0 0 6px rgba(255,170,0,.98),
+    0 0 12px rgba(255,145,0,.92),
+    0 0 24px rgba(255,120,0,.82),
+    0 0 36px rgba(255,90,0,.62);
+}
+
+/* 副標藍底 */
+.sub-bg{
+  position:absolute;
+  left:50%;
+  top:314px;
+  transform:translateX(-50%);
+
+  min-width:760px;
+  height:117px;
+  padding:0 48px;
+
+  background:#0052db;
+  border-radius:25px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:none;
+}
+
+/* 副標文字 */
+.sub-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:100%;
+  height:100%;
+
+  color:#fff;
+  font-size:90.49px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-4px;
+  white-space:nowrap;
+  text-align:center;
+  outline:none;
+
+  text-shadow:none;
+}
+
+/* 小字 */
+.note{
+  position:absolute;
+  left:50%;
+  top:447.4px;
+  transform:translateX(-50%);
+  margin:0;
+
+  color:#fff8de;
+  font-size:28px;
+  font-weight:500;
+  line-height:1;
+  white-space:nowrap;
+  text-align:center;
+  outline:none;
+
+  /* 比照主標 Glow */
+  text-shadow:
+    0 0 6px rgba(255,170,0,.98),
+    0 0 12px rgba(255,145,0,.92),
+    0 0 24px rgba(255,120,0,.82),
+    0 0 36px rgba(255,90,0,.62);
+}
+
+[contenteditable="true"]:focus{
+  box-shadow:0 0 0 3px rgba(0,120,255,.35);
+  border-radius:8px;
+}
+
+@media(max-width:1380px){
+
+  .wrapper{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    border-right:0;
+    border-bottom:1px solid #e5e7eb;
+  }
+
+  .canvas{
+    padding:14px;
+  }
+
+  .stage,
+  .banner{
+    width:100%;
+    height:auto;
+    aspect-ratio:1200/558;
+  }
+
+  .logo{
+    top:20.07%;
+    max-width:72%;
+  }
+
+  .main-title{
+    top:40.97%;
+    font-size:6.25vw;
+  }
+
+  .sub-bg{
+    top:56.27%;
+    min-width:64%;
+    height:21%;
+    border-radius:2vw;
+  }
+
+  .sub-title{
+    font-size:7.54vw;
+  }
+
+  .note{
+    top:80.18%;
+    font-size:2.33vw;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <aside class="sidebar">
+
+    <h2>VIP Banner 最終版</h2>
+
+    <div class="field">
+      <label>主標</label>
+      <input id="mainInput" value="5/18蝦皮VIP限定">
+    </div>
+
+    <div class="field">
+      <label>副標</label>
+      <input id="subInput" value="獨享18%蝦幣回饋">
+    </div>
+
+    <div class="field">
+      <label>小字</label>
+      <input id="noteInput" value="數量有限，用完為止">
+    </div>
+
+  </aside>
+
+  <main class="canvas">
+
+    <section class="stage">
+
+      <div class="banner">
+
+        <img
+          class="logo"
+          src="./img/蝦皮VIP專屬.png"
+          alt=""
+        >
+
+        <div
+          class="main-title"
+          id="mainText"
+          contenteditable="true"
+        >
+          5/18蝦皮VIP限定
+        </div>
+
+        <div class="sub-bg">
+
+          <div
+            class="sub-title"
+            id="subText"
+            contenteditable="true"
+          >
+            獨享18%蝦幣回饋
+          </div>
+
+        </div>
+
+        <div
+          class="note"
+          id="noteText"
+          contenteditable="true"
+        >
+          數量有限，用完為止
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+
+function bind(inputId,textId){
+
+  const input = document.getElementById(inputId);
+  const text = document.getElementById(textId);
+
+  input.addEventListener("input",()=>{
+    text.textContent = input.value;
+  });
+
+  text.addEventListener("input",()=>{
+    input.value = text.textContent.trim();
+  });
+
+}
+
+bind("mainInput","mainText");
+bind("subInput","subText");
+bind("noteInput","noteText");
+
+</script>
+
+</body>
+</html>
